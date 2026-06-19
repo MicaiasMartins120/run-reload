@@ -1,0 +1,175 @@
+[gd_scene load_steps=7 format=2]
+
+[ext_resource path="res://scenes/weapons/Weapon.tscn" type="PackedScene" id=1]
+[ext_resource path="res://scr/WeaponBase.gd" type="Script" id=2]
+[ext_resource path="res://assets/audio/Footstep on metal 3.wav" type="AudioStream" id=3]
+
+[sub_resource type="GDScript" id=3]
+script/source = "extends KinematicBody
+
+
+# Declare member variables here. Examples:
+var speed = 5.0
+var sprint_speed = 8.0
+
+var gravity = -20.0
+var jump_force = 8.0
+
+var velocity = Vector3()
+
+var ammo = 15
+var max_ammo = 30
+
+var ammo_timer = 0.0
+
+# Called when the node enters the scene tree for the first time.
+func _ready():
+	Input.set_mouse_mode(
+		Input.MOUSE_MODE_CAPTURED
+	)
+
+var mouse_sensitivity = 0.003
+onready var camera = $Camera
+onready var ray = $Camera/RayCast
+
+func _input(event):
+	if event is InputEventMouseMotion:
+		rotate_y(
+			-event.relative.x * mouse_sensitivity
+		)
+		camera.rotate_x(
+			-event.relative.y * mouse_sensitivity
+		)
+		camera.rotation.x = clamp(
+			camera.rotation.x,
+			deg2rad(-80),
+			deg2rad(80)
+		)
+		
+	if event.is_action_pressed(\"shoot\"):
+		shoot()
+
+func _physics_process(delta):
+	var direction = Vector3()
+	
+	if Input.is_action_pressed(
+		\"move_forward\"
+	):
+		direction -= transform.basis.z
+	if Input.is_action_pressed(
+		\"move_back\"
+	):
+		direction += transform.basis.z
+	if Input.is_action_pressed(
+		\"move_left\"
+	):
+		direction -= transform.basis.x
+	if Input.is_action_pressed(
+		\"move_right\"
+	):
+		direction += transform.basis.x
+	direction = direction.normalized()
+	
+	var current_speed = speed
+	
+	if Input.is_action_pressed(
+		\"sprint\"
+	):
+		current_speed = sprint_speed
+	velocity.x = direction.x * current_speed
+	velocity.z = direction.z * current_speed
+	velocity.y += gravity * delta
+	
+	if is_on_floor():
+		if Input.is_action_just_pressed(
+			\"jump\"
+		):
+			velocity.y = jump_force
+	
+	velocity = move_and_slide(
+		velocity,
+		Vector3.UP
+	)
+	
+	update_ammo(delta)
+
+func _process(delta):
+	if Input.is_key_pressed(KEY_ESCAPE):
+		Input.set_mouse_mode(
+			Input.MOUSE_MODE_VISIBLE
+		)
+
+func update_ammo(delta):
+	ammo_timer += delta
+	
+	if ammo_timer < 1.0:
+		return
+		
+	var horizontal_speed = Vector2(
+		velocity.x,
+		velocity.z
+	).length()
+	
+	if horizontal_speed > 7:
+		ammo += 3
+	elif horizontal_speed > 0.5:
+		ammo += 1
+	
+	ammo = min(ammo, max_ammo)
+	
+	print(\"Ammo:\", ammo)
+	
+	ammo_timer = 0
+
+func shoot():
+	if ammo <= 0:
+		return
+	ammo -= 1
+	
+	print(\"BANG\")
+	print(\"Ammo:\", ammo)
+	
+	if ray.is_colliding():
+		var target =  ray.get_collider()
+		print(\"Acertou:\", target.name)
+"
+
+[sub_resource type="CapsuleShape" id=1]
+radius = 0.5
+height = 1.8
+
+[sub_resource type="CapsuleMesh" id=2]
+
+[node name="Player" type="KinematicBody"]
+script = SubResource( 3 )
+
+[node name="CollisionShape" type="CollisionShape" parent="."]
+shape = SubResource( 1 )
+
+[node name="MeshInstance" type="MeshInstance" parent="."]
+mesh = SubResource( 2 )
+
+[node name="Camera" type="Camera" parent="."]
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0 )
+current = true
+near = 0.1
+
+[node name="RayCast" type="RayCast" parent="Camera"]
+enabled = true
+cast_to = Vector3( 0, 0, -1000 )
+
+[node name="WeaponHolder" type="Spatial" parent="Camera"]
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, -0.3, -0.7 )
+
+[node name="AR" parent="Camera/WeaponHolder" instance=ExtResource( 1 )]
+transform = Transform( -5.24537e-07, 0, 12, 0, 12, 0, -12, 0, -5.24537e-07, 0.35, -0.25, -0.55 )
+script = ExtResource( 2 )
+
+[node name="Footstep1" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource( 3 )
+
+[node name="Footstep2" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource( 3 )
+
+[node name="Footstep3" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource( 3 )

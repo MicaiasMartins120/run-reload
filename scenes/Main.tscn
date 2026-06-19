@@ -1,0 +1,159 @@
+[gd_scene load_steps=18 format=2]
+
+[ext_resource path="res://scenes/Player.tscn" type="PackedScene" id=1]
+[ext_resource path="res://scr/Player.gd" type="Script" id=2]
+[ext_resource path="res://scr/AmmoLabel.gd" type="Script" id=3]
+[ext_resource path="res://scenes/Enemy.tscn" type="PackedScene" id=4]
+[ext_resource path="res://scr/HealthLabel.gd" type="Script" id=5]
+[ext_resource path="res://scr/EnemyManager.gd" type="Script" id=6]
+[ext_resource path="res://scr/ScoreLabel.gd" type="Script" id=7]
+[ext_resource path="res://scr/TimeLabel.gd" type="Script" id=8]
+[ext_resource path="res://scr/WaveLabel.gd" type="Script" id=9]
+[ext_resource path="res://scr/EnemiesAliveLabel.gd" type="Script" id=10]
+[ext_resource path="res://assets/ui/crosshair161.png" type="Texture" id=11]
+[ext_resource path="res://scenes/LootPickup.tscn" type="PackedScene" id=12]
+[ext_resource path="res://scr/LootManager.gd" type="Script" id=13]
+[ext_resource path="res://scr/BuffLabel.gd" type="Script" id=14]
+[ext_resource path="res://scr/GameOverLabel.gd" type="Script" id=15]
+
+[sub_resource type="BoxShape" id=1]
+
+[sub_resource type="CubeMesh" id=2]
+
+[node name="Main" type="Spatial"]
+
+[node name="DirectionalLight" type="DirectionalLight" parent="."]
+transform = Transform( 0.707107, -0.5, 0.5, 0, 0.707107, 0.707107, -0.707107, -0.5, 0.5, -8.1185, 26.0501, -8.78446 )
+
+[node name="Floor" type="StaticBody" parent="."]
+
+[node name="CollisionShape" type="CollisionShape" parent="Floor"]
+transform = Transform( 40, 0, 0, 0, 1, 0, 0, 0, 40, 0, 0, 0 )
+shape = SubResource( 1 )
+
+[node name="MeshInstance" type="MeshInstance" parent="Floor"]
+transform = Transform( 50, 0, 0, 0, 2, 0, 0, 0, 50, 0, 0, 0 )
+mesh = SubResource( 2 )
+
+[node name="MainCamera" type="Camera" parent="."]
+transform = Transform( 1, 0, 0, 0, 0.906308, 0.422618, 0, -0.422618, 0.906308, 0, 10, 15 )
+current = true
+
+[node name="Player" parent="." groups=["player"] instance=ExtResource( 1 )]
+pause_mode = 2
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0 )
+script = ExtResource( 2 )
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+pause_mode = 2
+
+[node name="AmmoLabel" type="Label" parent="CanvasLayer"]
+margin_left = 20.0
+margin_top = 20.0
+margin_right = 220.0
+margin_bottom = 60.0
+rect_min_size = Vector2( 200, 40 )
+text = "AMMO"
+script = ExtResource( 3 )
+
+[node name="HealthLabel" type="Label" parent="CanvasLayer"]
+margin_left = 20.0
+margin_top = 60.0
+margin_right = 60.0
+margin_bottom = 74.0
+text = "HEALTH"
+script = ExtResource( 5 )
+
+[node name="GameOverLabel" type="Label" parent="CanvasLayer"]
+visible = false
+margin_left = 160.0
+margin_top = 170.0
+margin_right = 480.0
+margin_bottom = 290.0
+rect_min_size = Vector2( 320, 120 )
+text = "GAME OVER"
+script = ExtResource( 15 )
+
+[node name="ScoreLabel" type="Label" parent="CanvasLayer"]
+margin_left = 20.0
+margin_top = 100.0
+margin_right = 61.0
+margin_bottom = 114.0
+text = "SCORE"
+script = ExtResource( 7 )
+
+[node name="TimeLabel" type="Label" parent="CanvasLayer"]
+margin_left = 20.0
+margin_top = 140.0
+margin_right = 60.0
+margin_bottom = 154.0
+script = ExtResource( 8 )
+
+[node name="WaveLabel" type="Label" parent="CanvasLayer"]
+margin_left = 20.0
+margin_top = 180.0
+margin_right = 60.0
+margin_bottom = 194.0
+script = ExtResource( 9 )
+
+[node name="EnemiesAliveLabel" type="Label" parent="CanvasLayer"]
+margin_left = 20.0
+margin_top = 200.0
+margin_right = 60.0
+margin_bottom = 214.0
+script = ExtResource( 10 )
+
+[node name="BuffLabel" type="Label" parent="CanvasLayer"]
+margin_left = 20.0
+margin_top = 240.0
+margin_right = 260.0
+margin_bottom = 274.0
+rect_min_size = Vector2( 240, 34 )
+text = "BUFF"
+script = ExtResource( 14 )
+
+[node name="Crosshair" type="TextureRect" parent="CanvasLayer"]
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+margin_left = -64.0
+margin_top = -64.0
+margin_right = 64.0
+margin_bottom = 64.0
+texture = ExtResource( 11 )
+stretch_mode = 3
+
+[node name="EnemyManager" type="Spatial" parent="."]
+script = ExtResource( 6 )
+enemy_scene = ExtResource( 4 )
+
+[node name="SpawnTimer" type="Timer" parent="EnemyManager"]
+wait_time = 3.0
+autostart = true
+
+[node name="LootManager" type="Spatial" parent="."]
+script = ExtResource( 13 )
+loot_scene = ExtResource( 12 )
+
+[node name="SpawnPoints" type="Spatial" parent="."]
+
+[node name="Spawn1" type="Position3D" parent="SpawnPoints"]
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 1, 20 )
+
+[node name="Spawn2" type="Position3D" parent="SpawnPoints"]
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 1, -20 )
+
+[node name="Spawn3" type="Position3D" parent="SpawnPoints"]
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 1, -20 )
+
+[node name="Spawn4" type="Position3D" parent="SpawnPoints"]
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 1, 20 )
+
+[node name="Spawn5" type="Position3D" parent="SpawnPoints"]
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -25 )
+
+[node name="Spawn6" type="Position3D" parent="SpawnPoints"]
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 25 )
+
+[connection signal="timeout" from="EnemyManager/SpawnTimer" to="EnemyManager" method="_on_SpawnTimer_timeout"]

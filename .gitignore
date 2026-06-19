@@ -1,0 +1,6 @@
+.import/
+.godot/
+*.import
+*.crdownload
+*.tmp
+*.log
