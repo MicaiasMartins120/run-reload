@@ -175,7 +175,7 @@ Componentes atuais da interface:
 
 - Quaternius Animated Mech Pack: [https://quaternius.com/packs/animatedmech.html](https://quaternius.com/packs/animatedmech.html) - licença indicada na página: CC0.
 - Quaternius Sci-Fi Modular Gun Pack: [https://quaternius.com/packs/scifimodularguns.html](https://quaternius.com/packs/scifimodularguns.html) - licença indicada na página: CC0.
-- Godot Asset Library entry 1671: [https://godotengine.org/asset-library/asset/1671?utm_source=chatgpt.com](https://godotengine.org/asset-library/asset/1671?utm_source=chatgpt.com) - consulte a página original para os termos exatos de uso.
+- Godot Asset Library entry 1671: [https://godotengine.org/asset-library/asset/1671?utm_source=chatgpt.com](https://godotengine.org/asset-library/asset/1671?utm_source=chatgpt.com) - licença indicada na página: CC0.
 
 ### Efeitos sonoros
 
