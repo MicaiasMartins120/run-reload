@@ -15,12 +15,24 @@ _global_script_classes=[ {
 "path": "res://scr/HUDStyle.gd"
 }, {
 "base": "Spatial",
+"class": "QuaterniusDoor",
+"language": "GDScript",
+"path": "res://addons/quaternius-modular-scifi-pack/doors/scripts/door.gd"
+}, {
+"base": "KinematicBody",
+"class": "QuaterniusDoorBody",
+"language": "GDScript",
+"path": "res://addons/quaternius-modular-scifi-pack/doors/scripts/door_body.gd"
+}, {
+"base": "Spatial",
 "class": "WeaponBase",
 "language": "GDScript",
 "path": "res://scr/WeaponBase.gd"
 } ]
 _global_script_class_icons={
 "HUDStyle": "",
+"QuaterniusDoor": "",
+"QuaterniusDoorBody": "",
 "WeaponBase": ""
 }
 
