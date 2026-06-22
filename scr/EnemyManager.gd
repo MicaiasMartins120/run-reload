@@ -10,7 +10,19 @@ onready var spawn_points = get_parent().get_node("SpawnPoints").get_children()
 
 func _ready():
 	randomize()
+	refresh_spawn_points()
 	start_next_wave()
+
+func refresh_spawn_points():
+	var points = get_parent()\
+		.get_node("SpawnPoints")\
+		.get_children()
+	
+	spawn_points.clear()
+	
+	for p in points:
+		if is_instance_valid(p):
+			spawn_points.append(p)
 
 func start_next_wave():
 	GameManager.current_wave += 1
@@ -22,8 +34,14 @@ func start_next_wave():
 	$SpawnTimer.start()
 
 func _on_SpawnTimer_timeout():
+	refresh_spawn_points()
+	
 	if enemies_remaining <= 0:
 		$SpawnTimer.stop()
+		return
+	
+	if spawn_points.size() == 0:
+		push_error("Nenhum spawn point encontrado!")
 		return
 	
 	var enemy = enemy_scene.instance()
@@ -44,7 +62,7 @@ func _on_SpawnTimer_timeout():
 		randi() % spawn_points.size()
 	]
 	
-	enemy.translation =  spawn.translation
+	enemy.translation = spawn.global_transform.origin
 	
 	get_parent().add_child(enemy)
 	

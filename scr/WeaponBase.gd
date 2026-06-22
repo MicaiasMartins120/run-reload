@@ -248,8 +248,16 @@ func get_buff_status_text():
 
 	if parts.size() == 0:
 		return "BUFF  None"
+	
+	var result = ""
 
-	return "BUFF  " + parts.join(" | ")
+	for i in range(parts.size()):
+		result += parts[i]
+		
+		if i < parts.size() - 1:
+			result += " | "
+	
+	return "BUFF  " + result
 
 func get_buff_status_color():
 	if damage_buff_remaining > 0.0 and fire_rate_buff_remaining > 0.0:

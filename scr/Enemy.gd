@@ -24,8 +24,7 @@ export(
 var player = null
 var attacking = false
 var dead = false
-var hit_reacting = false
-var hit_reaction_lock = 0.0
+var hit_reaction_cooldown = 0.0
 
 var attack_type = "melee"
 var attack_animation = "Punch"
@@ -54,7 +53,7 @@ func _physics_process(delta):
 		return
 
 	attack_timer += delta
-	hit_reaction_lock = max(0.0, hit_reaction_lock - delta)
+	hit_reaction_cooldown = max(0.0, hit_reaction_cooldown - delta)
 
 	if player == null:
 		return
@@ -64,7 +63,7 @@ func _physics_process(delta):
 		- global_transform.origin
 	).normalized()
 
-	if !attacking and !hit_reacting:
+	if !attacking:
 		if animation_player.current_animation != "Run":
 			animation_player.play("Run")
 
@@ -173,27 +172,15 @@ func play_hit_reaction():
 	if dead:
 		return
 
-	if attacking:
-		if randf() > 0.01:
-			return
-
-	if hit_reaction_lock > 0.0:
+	if attacking or hit_reaction_cooldown > 0.0:
 		return
 
-	hit_reacting = true
-	hit_reaction_lock = 0.24
+	hit_reaction_cooldown = 0.25
 
 	if randi() % 2 == 0:
 		animation_player.play("HitRecieve_1")
 	else:
 		animation_player.play("HitRecieve_2")
-
-	yield(
-		get_tree().create_timer(0.15),
-		"timeout"
-	)
-
-	hit_reacting = false
 
 func take_damage(amount):
 	if dead:
