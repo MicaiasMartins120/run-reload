@@ -1,6 +1,8 @@
 .import/
 .godot/
 *.import
+*.exe
+*.pck
 *.crdownload
 *.tmp
 *.log
